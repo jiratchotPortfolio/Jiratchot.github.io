@@ -1,0 +1,339 @@
+/* --- Variables & Reset --- */
+:root {
+    --primary: #0f172a;    /* Dark Navy */
+    --secondary: #1e293b;  /* Slate */
+    --accent: #0ea5e9;     /* Bright Blue/Cyan */
+    --text-main: #334155;
+    --text-light: #64748b;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+    --font-main: 'Inter', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* --- Navbar --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    z-index: 1000;
+    padding: 16px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo .dot { color: var(--accent); }
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+
+.nav-links a {
+    font-weight: 500;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.btn-nav {
+    background: var(--primary);
+    color: var(--white) !important;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.btn-nav:hover { background: var(--accent); }
+
+.hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+/* --- Hero Section (ปรับปรุงใหม่เพื่อรองรับรูปภาพ) --- */
+.hero {
+    padding: 140px 0 100px;
+    background: radial-gradient(circle at top right, #f1f5f9, #fff);
+    position: relative;
+    overflow: hidden;
+}
+
+/* จัดเลย์เอาต์ ข้อความ ซ้าย - รูป ขวา */
+.hero-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text-content {
+    flex: 1; /* กินพื้นที่ส่วนใหญ่ */
+}
+
+.hero-image-container {
+    flex: 0 0 350px; /* พื้นที่รูปภาพ */
+    display: flex;
+    justify-content: center;
+}
+
+/* ตกแต่งรูปโปรไฟล์ */
+.profile-img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover; /* ตัดรูปให้พอดีไม่บิดเบี้ยว */
+    border-radius: 50%; /* ทำเป็นวงกลม */
+    border: 5px solid var(--white);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); /* เงาฟุ้งๆ */
+    transition: var(--transition);
+}
+
+.profile-img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 25px 50px rgba(14, 165, 233, 0.2); /* เงาสีฟ้าเมื่อเอาเมาส์ชี้ */
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    color: var(--primary);
+    margin: 20px 0;
+}
+
+.highlight {
+    color: transparent;
+    background: linear-gradient(90deg, var(--accent), #2563eb);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.badge {
+    background: #e0f2fe;
+    color: #0284c7;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin-bottom: 32px;
+}
+
+.hero-btns { display: flex; gap: 16px; }
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+.btn-outline { border: 1px solid #cbd5e1; color: var(--text-main); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+/* --- Sections --- */
+.section { padding: 80px 0; }
+.bg-light { background: var(--bg-light); }
+.bg-dark { background: var(--secondary); color: var(--white); }
+
+.section-title {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.text-white { color: var(--white); }
+
+/* --- About --- */
+.about-card {
+    background: var(--white);
+    padding: 40px;
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    font-size: 1.1rem;
+    color: var(--text-main);
+}
+
+/* --- Timeline (Experience) --- */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 32px;
+    background: var(--white);
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.timeline-left h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.company { display: block; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+.date { font-size: 0.9rem; color: var(--text-light); }
+
+.timeline-right ul { list-style: disc; padding-left: 20px; }
+.timeline-right li { margin-bottom: 10px; color: var(--text-main); }
+
+/* --- Cards (Achievements) --- */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-color: var(--accent);
+}
+
+.card-header { margin-bottom: 16px; }
+.icon-gold { color: #fbbf24; font-size: 1.5rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.card-subtitle { font-size: 0.9rem; color: var(--text-light); }
+.card-body p { font-size: 0.95rem; margin-bottom: 12px; }
+.card-body ul { list-style: circle; padding-left: 16px; font-size: 0.9rem; color: var(--text-light); }
+
+/* --- Skills --- */
+.skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.skill-category h3 {
+    color: var(--accent);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tags span {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.cert-item {
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- Footer --- */
+.footer {
+    background: #0f172a;
+    color: var(--white);
+    text-align: center;
+    padding: 60px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer h2 { margin-bottom: 16px; }
+.contact-info {
+    margin: 32px 0;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.contact-info a {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-info a:hover { color: var(--accent); }
+
+.copyright { font-size: 0.9rem; color: #64748b; }
+
+/* --- Mobile Responsive (ปรับรูปในมือถือ) --- */
+@media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+
+    .hero-wrapper {
+        flex-direction: column-reverse; /* เอารูปขึ้นก่อนข้อความในมือถือ */
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-image-container {
+        flex: 0 0 auto;
+    }
+
+    .profile-img {
+        width: 200px; /* ลดขนาดรูปในมือถือ */
+        height: 200px;
+    }
+
+    .hero h1 { font-size: 2.5rem; }
+    .hero-btns { justify-content: center; }
+    .hero-description { margin: 0 auto 32px; }
+
+    .timeline-item { grid-template-columns: 1fr; }
+    .contact-info { flex-direction: column; gap: 16px; }
+}
